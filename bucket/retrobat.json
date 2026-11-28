@@ -1,0 +1,33 @@
+{
+    "version": "8.4.0",
+    "description": "A software distro designed to automatically configure EmulationStation's frontend interface with RetroArch and with standalone emulators and helps users to deal with their ROM collections on Windows in an easy way.",
+    "homepage": "https://www.retrobat.org/",
+    "license": "LGPL-3.0",
+    "url": "https://github.com/RetroBat-Official/retrobat/releases/download/8.4.0/RetroBat-v8.4.0-stable-win64-setup.exe#/dl.7z",
+    "hash": "8215c2f3370d92c317d8cc3d83c114bbbd0acbb8b0dfc5fee3540e5f8f8f5f7d",
+    "shortcuts": [
+        [
+            "RetroBat.exe",
+            "RetroBat/RetroBat"
+        ],
+        [
+            "notice.pdf",
+            "RetroBat/RetroBat User Manual"
+        ],
+        [
+            "BatGui.exe",
+            "RetroBat/BatGui"
+        ]
+    ],
+    "checkver": {
+        "github": "https://api.github.com/repos/RetroBat-Official/retrobat/releases/latest",
+        "jsonpath": "$.assets[*].browser_download_url",
+        "regex": "/(?<tag>[^/]+)/RetroBat-v([\\d.]+)-stable-win64-setup.exe"
+    },
+    "autoupdate": {
+        "url": "https://github.com/RetroBat-Official/retrobat/releases/download/$matchTag/RetroBat-v$version-stable-win64-setup.exe#/dl.7z",
+        "hash": {
+            "url": "$url.sha256.txt"
+        }
+    }
+}
