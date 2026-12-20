@@ -1,10 +1,10 @@
 {
-    "version": "3.9.29",
+    "version": "3.9.30",
     "description": "StartAllBack. Embrace, enhance, unsweep classic UI from under the rug. For Windows 11",
     "homepage": "https://www.startallback.com/",
     "license": "Proprietary",
-    "url": "https://startisback.sfo3.cdn.digitaloceanspaces.com/StartAllBack_3.9.29_setup.exe#/setup.exe",
-    "hash": "f6ac577834e948c0145cb7bfe5744ae029106bb108d3df909097fda4f170e7b8",
+    "url": "https://startisback.sfo3.cdn.digitaloceanspaces.com/StartAllBack_3.9.30_setup.exe#/setup.exe",
+    "hash": "db8d24ea0bf06b471a03a05e453bddf08de9caa77410eec72808d84c61311e48",
     "installer": {
         "script": [
             "Move-Item \"$dir\\setup.exe\" \"$env:TEMP\\sab-setup.exe\" -Force",
