@@ -1,12 +1,12 @@
 {
-    "version": "4.1.0.4642",
+    "version": "4.1.0.4643",
     "description": "MAL Updater 4 - MyAnimeList/AniList scrobbler and list manager",
     "homepage": "https://malupdater.com/malupdater-4",
     "license": "Freeware",
     "architecture": {
         "64bit": {
-            "url": "https://malupdater.com/get/6b2f38cc9d9e9af548e6292eeb8834ad/MALUpdater-4.1.0.4642-setup.exe",
-            "hash": "549744c9b65181f1949a8fabee0fcd1cdf81ae7dfbeb44a4370040001740a0fe"
+            "url": "https://malupdater.com/get/6b30c80d41b3e7607f6fff8da04e8dde/MALUpdater-4.1.0.4643-setup.exe",
+            "hash": "171201d114afa6810f6a8c91958ccdc1a89f420b47dd0803fc08a288cd2a0498"
         }
     },
     "innosetup": true,
