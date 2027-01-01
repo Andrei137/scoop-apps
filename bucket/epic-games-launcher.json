@@ -1,29 +1,72 @@
+
 {
-    "version": "0.137.0",
-    "description": "The rebuilt Epic Games Store launcher (Preview)",
+    "version": "latest",
+    "description": "Epic Games Launcher Preview, rebuilt from the ground up.",
     "homepage": "https://launcher.epicgames.com/",
-    "license": {
-        "identifier": "Freeware",
-        "url": "https://www.epicgames.com/site/en-US/tos"
-    },
-    "architecture": {
-        "64bit": {
-            "url": "https://launcher-public-service-prod06.ol.epicgames.com/launcher/api/installer/download/EpicGamesLauncherSetup-x86_64.exe",
-            "hash": "4DF36CC517138360913AD1B8BE71BFA6D1941B6AD6B4150DC13CD551FB247367"
-        }
-    },
+    "license": "Proprietary",
+    "notes": [
+        "Epic provides a fixed URL that always points to the latest installer.",
+        "The launcher updates itself.",
+        "To reinstall the latest version, run: scoop reinstall epic-games-launcher"
+    ],
+    "url": "https://launcher-public-service-prod06.ol.epicgames.com/launcher/api/installer/download/EpicGamesLauncherSetup-x86_64.exe#/setup.exe",
+    "hash": "4DF36CC517138360913AD1B8BE71BFA6D1941B6AD6B4150DC13CD551FB247367",
+    "shortcuts": [
+        [
+            "app\\EpicGamesLauncher.exe",
+            "Epic Games Launcher Preview"
+        ]
+    ],
     "installer": {
-        "file": "EpicGamesLauncherSetup-x86_64.exe",
-        "args": [
-            "--silent"
-        ],
-        "keep": "true"
+        "script": [
+            "$source = \"$env:LOCALAPPDATA\\Epic Games\\Launcher\"",
+            "$target = \"$dir\\app\"",
+            "$exe = \"$source\\EpicGamesLauncher.exe\"",
+
+            "# Remove an existing junction, preserving its target",
+            "if ((Test-Path -LiteralPath $source) -and ((Get-Item -LiteralPath $source -Force).Attributes -band [IO.FileAttributes]::ReparsePoint)) {",
+            "    cmd /c rmdir \"$source\"",
+            "}",
+
+            "# Install to the default location",
+            "$process = Start-Process -FilePath \"$dir\\setup.exe\" -ArgumentList '--silent' -Wait -PassThru",
+            "if ($process.ExitCode -notin @(0, 3010)) { throw \"Epic installer failed with exit code $($process.ExitCode).\" }",
+            "if (!(Test-Path -LiteralPath $exe -PathType Leaf)) { throw 'Epic Games Launcher installation failed.' }",
+
+            "# Stop the launcher before moving its files",
+            "Get-Process -Name 'EpicGamesLauncher' -ErrorAction SilentlyContinue | Stop-Process -Force",
+            "Start-Sleep -Seconds 2",
+
+            "# Move installation into Scoop",
+            "New-Item -ItemType Directory -Path $target -Force | Out-Null",
+            "robocopy $source $target /E /MOVE /NFL /NDL /NJH /NJS /NP | Out-Null",
+            "if ($LASTEXITCODE -ge 8) { throw \"Robocopy failed with exit code $LASTEXITCODE\" }",
+            "Remove-Item -LiteralPath $source -Recurse -Force -ErrorAction SilentlyContinue",
+
+            "# Link original location to Scoop",
+            "New-Item -ItemType Junction -Path $source -Target $target | Out-Null",
+
+            "# Remove downloaded installer",
+            "Remove-Item -LiteralPath \"$dir\\setup.exe\" -Force -ErrorAction SilentlyContinue"
+        ]
     },
     "uninstaller": {
-        "file": "$dir\\EpicGamesLauncherSetup-x86_64.exe",
-        "args": [
-            "--silent",
-            "--uninstall"
+        "script": [
+            "$source = \"$env:LOCALAPPDATA\\Epic Games\\Launcher\"",
+            "$uninstaller = \"$source\\EpicGamesLauncherSetup.exe\"",
+
+            "# Stop launcher",
+            "Get-Process -Name 'EpicGamesLauncher' -ErrorAction SilentlyContinue | Stop-Process -Force",
+
+            "# Run Epic's uninstaller through the junction",
+            "if (Test-Path -LiteralPath $uninstaller) {",
+            "    $process = Start-Process -FilePath $uninstaller -ArgumentList '--uninstall', '--silent' -Wait -PassThru",
+            "}",
+
+            "# Remove only the junction; Scoop handles its app directory",
+            "if ((Test-Path -LiteralPath $source) -and ((Get-Item -LiteralPath $source -Force).Attributes -band [IO.FileAttributes]::ReparsePoint)) {",
+            "    cmd /c rmdir \"$source\"",
+            "}"
         ]
     }
 }
