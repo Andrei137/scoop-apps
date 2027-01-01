@@ -3,7 +3,7 @@
     "description": "Epic Games Launcher",
     "homepage": "https://store.epicgames.com/",
     "license": "Freeware",
-    "url": "https://launcher-public-service-prod06.ol.epicgames.net/launcher/api/installer/download/EpicGamesLauncherSetup-x86_64.exe#/setup.exe",
+    "url": "https://launcher-public-service-prod06.ol.epicgames.com/launcher/api/installer/download/EpicGamesLauncherSetup-x86_64.exe#/setup.exe",
     "hash": "4DF36CC517138360913AD1B8BE71BFA6D1941B6AD6B4150DC13CD551FB247367",
     "installer": {
         "script": [
